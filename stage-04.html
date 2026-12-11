@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EL DEPARTAMENTO DE HOON™ — Stage 04</title>
+<style>
+:root{--sky:#B8D5E8;--cloud:#DCEAF0;--mist:#EEF1EF;--oat:#E9DFD1;--bluegray:#A9BCC8;--cream:#F5F0E8;--ink:#526579}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:22px;background:radial-gradient(circle at 15% 10%,#fffdf8 0 8%,transparent 28%),linear-gradient(135deg,#e9f1f4,#d8e6ed 55%,#f3eee6);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink)}
+.shell{max-width:1160px;margin:auto}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 auto 16px;font-size:13px;color:#667d90}
+.brand{font-weight:950;letter-spacing:.04em}.tag{background:#f8f5ef;border:1px solid #d8e3e8;border-radius:999px;padding:8px 13px}
+.screen{display:none;animation:fade .42s ease both}.screen.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.panel{position:relative;background:linear-gradient(145deg,#fffdf8,#f2eee5);border:9px solid #d5e4eb;border-radius:30px;box-shadow:0 18px 55px #48647d24;padding:clamp(18px,3.4vw,38px);overflow:hidden}
+.panel:before{content:"";position:absolute;inset:11px;border:1px dashed #c4d6e1;border-radius:19px;pointer-events:none}
+.panel>*{position:relative}
+h1{font-size:clamp(29px,4.5vw,48px);line-height:1.06;margin:0 0 14px;color:#52647b}
+h2{font-size:clamp(25px,3.3vw,36px);line-height:1.1;margin:0 0 20px;color:#526579}
+.kicker{font-size:11px;letter-spacing:.15em;font-weight:950;color:#91a8b8;margin:0 0 10px}
+.sub{display:inline-block;background:#f1e5d5;border:1px solid #e3d1bb;border-radius:18px;padding:11px 18px;font-weight:750}
+.copy{color:#7b8994;margin:17px 0 22px;line-height:1.7}
+.primary{display:inline-flex;align-items:center;justify-content:center;min-height:52px;width:min(100%,540px);padding:15px 22px;border-radius:999px;background:linear-gradient(180deg,#d8e8ef,#b4d1e0);border:2px solid #91afc2;color:#435a6b;font-weight:950;letter-spacing:.035em;font-size:clamp(14px,2vw,18px);box-shadow:0 5px 0 #91adbd,inset 0 2px #fff;cursor:pointer;transition:transform .18s,filter .18s}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.03)}.primary:active{transform:translateY(3px);box-shadow:0 2px 0 #91adbd}
+.welcome-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(320px,1.05fr);gap:clamp(24px,4vw,46px);align-items:center}
+.welcome-copy{padding:clamp(8px,2vw,24px)}
+.stage-image{display:block;width:100%;height:100%;min-height:410px;max-height:610px;object-fit:cover;object-position:center;border-radius:23px;border:7px solid #fffaf2;box-shadow:0 14px 34px #52657920}
+.notice-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.8fr);align-items:center;gap:26px;max-width:900px;margin:auto}
+.notice-card{background:#fffdf8;border:1px solid #d9e4e8;border-radius:24px;padding:clamp(22px,3.5vw,34px);line-height:1.75;color:#687b8b;box-shadow:0 10px 28px #a8bbc51c}
+.notice-card strong{color:#657c90}
+.notice-figure{margin:0;overflow:hidden;border-radius:23px;border:6px solid #fffaf2;box-shadow:0 12px 30px #52657920}
+.notice-figure img{width:100%;height:310px;display:block;object-fit:cover;object-position:68% 53%}
+.remitente{color:#7b8994;text-align:center;margin:18px 0 20px;font-size:14px}
+.letter-layout{display:grid;grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr);gap:clamp(20px,3vw,34px);align-items:start}
+.letter-visual{position:sticky;top:16px;margin:0;height:clamp(560px,76vh,850px);overflow:hidden;border-radius:24px;border:7px solid #fffaf2;box-shadow:0 14px 34px #52657920;background:#e3edf0}
+.letter-visual img{width:100%;height:100%;display:block;object-fit:cover;object-position:53% center}
+.letter{background:linear-gradient(145deg,#fffdf8,#f7f1e7);border:1px solid #dfd3c4;border-radius:22px;padding:clamp(22px,3.8vw,42px);box-shadow:0 16px 36px #5265791b;position:relative}
+.letter:before{content:"";position:absolute;inset:10px;border:1px dashed #d8cabb;border-radius:14px;pointer-events:none}
+.letter>*{position:relative}
+.letter h2{text-align:center;font-size:clamp(23px,3.3vw,33px);margin:0 0 25px}
+.letter p{color:#667889;line-height:1.85;font-size:clamp(15px,1.45vw,17px);margin:0 0 17px}
+.letter .important{font-weight:850;color:#526579;background:#e8f0f3;border:1px dashed #c0d4dc;border-radius:13px;padding:16px 18px;margin:22px 0}
+.signature{text-align:right!important;margin-top:28px!important;font-style:italic}
+.signature b{font-style:normal;color:#526579}
+.letter-bottom{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:23px}
+.end-grid{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(0,1.1fr);gap:clamp(22px,4vw,40px);align-items:center}
+.end-visual{width:100%;height:380px;object-fit:cover;object-position:53% center;border-radius:24px;border:7px solid #fffaf2;box-shadow:0 14px 34px #52657920}
+.end-card{background:#eaf1f3;border:1px dashed #b9ccd7;border-radius:22px;padding:clamp(24px,4vw,38px)}
+.end-card h2{font-size:clamp(26px,3.8vw,38px);margin:4px 0;color:#526579}
+.end-card p{line-height:1.75;color:#687b8b}
+.tiny{font-size:12px;color:#83929c;margin-top:18px;text-align:center}
+@media(max-width:780px){
+ body{padding:11px}.panel{border-width:6px;border-radius:22px;padding:17px}.panel:before{inset:7px;border-radius:14px}
+ .topline{align-items:flex-start;flex-wrap:wrap;font-size:11px}
+ .welcome-grid,.notice-grid,.letter-layout,.end-grid{grid-template-columns:1fr}
+ .welcome-copy{text-align:center;order:2;padding:5px}
+ .stage-image{order:1;min-height:0;height:auto;aspect-ratio:1.35;max-height:360px}
+ .notice-figure img{height:240px}
+ .letter-visual{position:relative;top:auto;height:auto;min-height:0;aspect-ratio:1.15;order:-1}
+ .letter-visual img{object-position:53% 50%}
+ .letter-layout{display:flex;flex-direction:column}
+ .letter-layout .letter-visual{width:100%}
+ .letter{padding:24px 19px}
+ .end-visual{height:auto;aspect-ratio:1.45}
+ .end-card{text-align:center}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="topline"><div class="brand">🐧 EL DEPARTAMENTO DE HOON™</div><div class="tag">Stage 04 · Por si se te olvida 💙</div></div>
+
+<section class="screen active" id="welcome"><div class="panel">
+<div class="welcome-grid">
+<div class="welcome-copy">
+<p class="kicker">EL ÚLTIMO RINCÓN</p>
+<h1>POR SI SE TE OLVIDA 💙</h1>
+<div class="sub">Un último mensajito para ti.</div>
+<p class="copy">Después de tantas pistas, migajas, palomas y ocurrencias, nos queda una última cosa que queremos mostrarte.</p>
+<button class="primary" onclick="show('notice')">ENTRAR A ESTE ÚLTIMO RINCÓN</button>
+</div>
+<img class="stage-image" src="../assets/image-2c678f1d9983.webp" alt="Hoon, el pingüino, y Migahoon, el palomo, descansan juntos junto al escritorio y la ventana iluminada por la luna">
+</div>
+</div></section>
+
+<section class="screen" id="notice"><div class="panel">
+<div class="notice-grid">
+<div>
+<p class="kicker">UN MENSAJE PARA GUARDAR</p>
+<h1 style="font-size:clamp(28px,4vw,40px)">Tienes un último mensaje</h1>
+<div class="notice-card"><strong>Hoon, hola.</strong><br><br>Esta vez no tienes que buscar nada, resolver acertijos ni perseguir migajas.<br><br>Solo queremos dejarte algo que puedas guardar y volver a leer cuando lo necesites.</div>
+<p class="remitente">Remitente: Lizzihada 🧚‍♀️</p>
+<button class="primary" onclick="show('letterScreen')">ABRIR MI ÚLTIMO MENSAJE</button>
+</div>
+<figure class="notice-figure"><img src="../assets/image-2c678f1d9983.webp" alt="Un espacio tranquilo para leer una carta"></figure>
+</div>
+</div></section>
+
+<section class="screen" id="letterScreen"><div class="panel">
+<div class="letter-layout">
+<figure class="letter-visual"><img src="../assets/image-2c678f1d9983.webp" alt="Hoon y Migahoon descansan abrazaditos en un rincón tranquilo"></figure>
+<article class="letter">
+<h2>POR SI SE TE OLVIDA 💙</h2>
+<p>Quería guardar este pequeño espacio para decirte algo que quizás no te digo tan seguido como debería.</p>
+<p>Espero que nunca dudes de lo valioso que eres. Eres una persona que merece cosas bonitas, tranquilidad, cariño y personas que sepan apreciar todo lo que tienes para ofrecer.</p>
+<p>Quiero que recuerdes que no tienes que demostrar constantemente lo mucho que vales, ni esforzarte por encajar en la vida de nadie. Mereces estar en lugares donde puedas ser tú mismo, sentirte querido y estar en paz.</p>
+<p>Me alegra muchísimo haberte conocido, lit hiciste mi año. Gracias por las risas, las conversaciones, las ocurrencias y por todos esos pequeños momentos que, aunque parezcan simples, terminan haciendo especial nuestra amistad.</p>
+<p>Ojalá la vida te devuelva de muchas maneras todo lo bueno que das. Ojalá cumplas tus sueños, encuentres motivos para sentirte orgulloso de ti mismo y nunca pierdas esa parte de ti que te hace ser quien eres.</p>
+<p>Y cuando tengas días difíciles, cuando dudes de ti o cuando simplemente necesites un recordatorio, vuelve a leer esto:</p>
+<p class="important">Eres una persona importante. Tu existencia hace una diferencia. Y hay alguien que se alegra muchísimo de que formes parte de su vida.</p>
+<p>No olvides cuidarte mucho, baboso. También mereces recibir todo ese cariño que tantas veces das.</p>
+<p>Gracias por ser mi beffito. 💙</p>
+<p class="signature">Con muchísimo cariño,<br><b>Lizzihada 🧚‍♀️</b></p>
+<div class="letter-bottom">
+<p style="margin:0;text-align:center">Tómate tu tiempo. Este mensaje no tiene prisa.</p>
+<button class="primary" onclick="show('ending')">GUARDAR ESTE MENSAJITO EN EL CORAZÓN 💙</button>
+</div>
+</article>
+</div>
+</div></section>
+
+<section class="screen" id="ending"><div class="panel">
+<div class="end-grid">
+<img class="end-visual" src="../assets/image-2c678f1d9983.webp" alt="Hoon y Migahoon juntos en un rincón iluminado por la luna">
+<div class="end-card">
+<p class="kicker">EL DEPARTAMENTO DE HOON™</p>
+<h2>FIN DEL RECORRIDO</h2>
+<h2 style="font-size:clamp(19px,3vw,27px)">PERO NO DE LAS COSAS BONITAS.</h2>
+<p>Gracias por llegar hasta aquí, Hoon. Ojalá vuelvas a este pequeño mundo cada vez que necesites recordar lo mucho que vales.</p>
+<p style="font-weight:900;color:#526579">Gracias por existir, beffito. 💙</p>
+<button class="primary" id="finish" onclick="complete()">TERMINAR EL RECORRIDO 💙</button>
+</div>
+</div>
+
+</div></section>
+</div>
+<script>
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function complete(){const b=document.getElementById('finish');b.textContent='STAGE 04 COMPLETADO 💙';b.disabled=true;b.style.opacity='.7';parent.postMessage({type:'hoon-stage-complete',stage:4},'*')}
+</script>
+</body>
+</html>

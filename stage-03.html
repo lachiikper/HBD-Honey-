@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EL DEPARTAMENTO DE HOON™ — Stage 03</title>
+<style>
+:root{--sky:#B8D5E8;--cloud:#DCEAF0;--mist:#EEF1EF;--oat:#E9DFD1;--bluegray:#A9BCC8;--cream:#F5F0E8;--ink:#526579;--muted:#788998;--line:#c6d8e2}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:22px;background:radial-gradient(circle at 12% 10%,#fffdf8 0 8%,transparent 30%),linear-gradient(135deg,#e9f1f4,#d8e6ed 56%,#f3eee6);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink)}
+.shell{max-width:1120px;margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 auto 16px;color:#667d90;font-size:13px}
+.brandmark{font-weight:950;letter-spacing:.04em}.stage-tag{background:#f8f5ef;border:1px solid #d8e3e8;border-radius:999px;padding:8px 13px;white-space:nowrap}
+.screen{display:none;animation:appear .42s ease both}.screen.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.panel{background:linear-gradient(145deg,#fffdf8,#f2eee5);border:9px solid #d5e4eb;border-radius:30px;box-shadow:0 18px 55px rgba(72,100,125,.16);padding:clamp(18px,3.4vw,38px);position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;inset:11px;border:1px dashed #c4d6e1;border-radius:19px;pointer-events:none}
+.panel>*{position:relative}
+h1{font-size:clamp(29px,4.5vw,48px);line-height:1.06;margin:0 0 14px;color:#52647b}
+h2{margin:0;color:#52647b;font-size:clamp(23px,3vw,32px)}
+p{line-height:1.75}
+.kicker{font-size:11px;font-weight:900;letter-spacing:.15em;color:#91a8b8;margin:0 0 9px}
+.subtitle{display:inline-block;background:#f1e5d5;border:1px solid #e3d1bb;border-radius:18px;padding:11px 18px;font-weight:750}
+.smallcopy{color:#7b8994;line-height:1.65;margin:16px 0 22px}
+.primary{display:inline-flex;align-items:center;justify-content:center;min-height:52px;width:min(100%,520px);padding:15px 22px;border-radius:999px;background:linear-gradient(180deg,#d8e8ef,#b4d1e0);border:2px solid #91afc2;color:#435a6b;font-weight:950;letter-spacing:.035em;font-size:clamp(14px,2vw,18px);box-shadow:0 5px 0 #91adbd,inset 0 2px #fff;cursor:pointer;transition:transform .18s,filter .18s}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.03)}.primary:active{transform:translateY(3px);box-shadow:0 2px 0 #91adbd}
+.welcome-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,1.05fr);gap:clamp(22px,4vw,42px);align-items:center}
+.welcome-copy{padding:clamp(8px,2vw,24px)}
+.welcome-art{width:100%;aspect-ratio:1.42;object-fit:cover;object-position:center 53%;display:block;border-radius:24px;border:7px solid #fffaf2;box-shadow:0 13px 30px #52657922}
+.notice-card{max-width:720px;margin:24px auto 0;background:#fffdf8;border:1px solid #d9e4e8;border-radius:24px;padding:clamp(22px,4vw,36px);box-shadow:0 10px 28px #a8bbc51c}
+.notice-head{display:flex;align-items:center;gap:10px;font-weight:950;letter-spacing:.06em;color:#657c90}
+.notice-card p{color:#687b8b;margin:12px 0}
+.notice-sender{color:#7b8994;text-align:center;margin:16px 0 20px;font-size:14px}
+.scene-panel{padding:clamp(16px,3vw,32px)}
+.scene-head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin:0 2px 20px}
+.scene-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(290px,.88fr);gap:clamp(18px,3vw,30px);align-items:stretch}
+.family-figure{margin:0;min-width:0;align-self:stretch;display:flex}
+.family-hero{display:block;width:100%;height:100%;min-height:360px;max-height:480px;object-fit:cover;object-position:50% 52%;border-radius:22px;border:7px solid #fffaf2;box-shadow:0 13px 30px #526d6022}
+.recognition-side{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:linear-gradient(145deg,#fffdf7,#f2eee5);border:1px solid #e2d8ca;border-radius:24px;padding:clamp(22px,3.2vw,34px);box-shadow:0 9px 24px #52657912}
+.recognition-side .mini-note{font-family:Georgia,serif;font-style:italic;color:#8194a0;margin:12px 0 22px}
+.note-trigger{width:100%;background:#eaf1f3;border:1px dashed #b9cbd5;border-radius:18px;padding:16px 18px;color:#526579;font-weight:950;font-size:15px;box-shadow:0 4px 0 #d5e0e2;cursor:pointer}
+.note-trigger:hover{background:#e2edf1}
+.letter{display:none;max-width:900px;margin:24px auto 0;background:#fffaf2;border:1px solid #e1d6c7;border-radius:22px;padding:clamp(22px,4vw,40px);text-align:left;box-shadow:0 15px 34px #5265791d;position:relative}
+.letter.show{display:block;animation:appear .4s ease both}
+.letter:before{content:"";position:absolute;inset:10px;border:1px dashed #d6c8b8;border-radius:14px;pointer-events:none}
+.letter>*{position:relative}
+.letter h3{text-align:center;color:#526579;font-size:clamp(22px,3.3vw,30px);margin:3px 0 22px}
+.letter p{line-height:1.8;color:#687b8b;margin:10px 0}
+.letter .sign{text-align:right;font-weight:900;color:#657c90;margin-top:22px}
+.continue{display:none;margin:22px auto 4px;display:none}
+.continue.show{display:flex}
+.footer-note{font-size:12px;color:#81919b;text-align:center;margin-top:17px}
+@media(max-width:760px){
+ body{padding:11px}.panel{border-width:6px;border-radius:22px;padding:17px}.panel:before{inset:7px;border-radius:14px}
+ .topline{align-items:flex-start;font-size:11px;flex-wrap:wrap}.stage-tag{font-size:11px}
+ .welcome-grid,.scene-layout{grid-template-columns:1fr}
+ .welcome-art{aspect-ratio:1.5;max-height:330px;order:-1}
+ .welcome-copy{padding:8px 4px 2px;text-align:center}
+ .family-hero{aspect-ratio:1.42;min-height:0;max-height:none}
+ .recognition-side{padding:23px}
+ .scene-head{align-items:flex-start;flex-direction:column;margin-bottom:14px}
+ .letter{padding:23px 19px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="topline"><div class="brandmark">🐧 EL DEPARTAMENTO DE HOON™</div><div class="stage-tag">Stage 03 · Un reconocimiento especial 💙</div></div>
+
+<section id="welcome" class="screen active"><div class="panel">
+<div class="welcome-grid">
+<div class="welcome-copy">
+<p class="kicker">UN RINCÓN ESPECIAL</p>
+<h1>EL DEPARTAMENTO<br>DE HOON™</h1>
+<div class="subtitle">Un pequeño mundo preparado especialmente para ti.</div>
+<p class="smallcopy">Hay un rincón bonito que queremos que conozcas, Hoon.</p>
+<button class="primary" onclick="showScreen('notification')">ENTRAR BAJO SU PROPIO RIESGO</button>
+</div>
+<img class="welcome-art" src="../assets/image-62beeba73d6f.webp" alt="Un pingüino papá rodeado de sus tres pequeños en un picnic bajo un árbol">
+</div>
+</div></section>
+
+<section id="notification" class="screen"><div class="panel">
+<div style="text-align:center;font-size:48px;margin:4px 0 12px">✉️</div>
+<h1 style="text-align:center;font-size:clamp(27px,4vw,40px)">Tienes un mensaje</h1>
+<div class="notice-card">
+<div class="notice-head"><span style="font-size:25px">💌</span> MENSAJE NUEVO</div>
+<p>Hoon, hola.</p>
+<p>Entre tantas aventuras, bromas y descubrimientos, hay algo que no queríamos dejar pasar.</p>
+<p>Este rincón no tiene acertijos ni objetos escondidos. Solo queremos dejarte un reconocimiento que creemos que mereces.</p>
+</div>
+<p class="notice-sender">Remitente: alguien que quería decirte algo bonito. 💙</p>
+<div style="text-align:center"><button class="primary" onclick="showScreen('scene')">ABRIR MENSAJE</button></div>
+</div></section>
+
+<section id="scene" class="screen"><div class="panel scene-panel">
+<div class="scene-head"><div><p class="kicker">UN PEQUEÑO HOMENAJE</p><h2>El papá del año 🐧</h2></div><span class="stage-tag">PARA HOON 💙</span></div>
+<div class="scene-layout">
+<figure class="family-figure"><img class="family-hero" src="../assets/image-62beeba73d6f.webp" alt="Un pingüino adulto abraza cariñosamente a sus tres pingüinitos en una manta de picnic, rodeados de naturaleza"></figure>
+<div class="recognition-side">
+<p class="kicker">PARA HOON</p>
+<h2>Un reconocimiento especial 💙</h2>
+<p class="mini-note">Algunas cosas bonitas merecen decirse directamente.</p>
+<button class="note-trigger" id="openLetter" onclick="revealLetter()">💙 ABRIR ESTE PEQUEÑO RECONOCIMIENTO</button>
+</div>
+</div>
+<article class="letter" id="letter">
+<h3>UN RECONOCIMIENTO ESPECIAL 💙</h3>
+<p>Hoon,</p>
+<p>A veces nos concentramos tanto en las bromas, las ocurrencias y las locuras que olvidamos reconocer las cosas bonitas de las personas.</p>
+<p>Y hoy queremos recordarte que eres un buen hombre y un papá del que tus pequeños pueden sentirse orgullosos.</p>
+<p>Se nota el cariño que tienes por ellos y lo importantes que son en tu vida. Ojalá nunca olvides lo valioso que es eso.</p>
+<p>No necesitas ser perfecto para ser un gran papá. Esperamos que siempre puedas ver lo especial que eres para ellos.</p>
+<p class="sign">Con cariño,<br>El Departamento de Reconocimientos de Hoon 💙</p>
+</article>
+<button class="primary continue" id="continueBtn" onclick="finishStage()">BUENO, YA ME PUSE SENTIMENTAL 😭</button>
+
+</div></section>
+</div>
+<script>
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function revealLetter(){document.getElementById('letter').classList.add('show');document.getElementById('openLetter').style.display='none';document.getElementById('continueBtn').classList.add('show');setTimeout(()=>document.getElementById('letter').scrollIntoView({behavior:'smooth',block:'center'}),120)}
+function finishStage(){const b=document.getElementById('continueBtn');b.textContent='STAGE 03 COMPLETADO 💙';b.disabled=true;b.style.opacity='.7';parent.postMessage({type:'hoon-stage-complete',stage:3},'*')}
+</script>
+</body>
+</html>

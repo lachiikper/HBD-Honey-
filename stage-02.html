@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EL DEPARTAMENTO DE HOON™ — Stage 02</title>
+<style>
+:root{--sky:#B8D5E8;--cloud:#DCEAF0;--mist:#EEF1EF;--oat:#E9DFD1;--bluegray:#A9BCC8;--cream:#F5F0E8;--ink:#526579;--muted:#788998;--line:#c6d8e2;--shadow:0 18px 55px rgba(72,100,125,.16)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 10%,#fff 0 8%,transparent 28%),linear-gradient(135deg,#e9f1f4,#d8e6ed 55%,#f3eee6);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);padding:24px}button{font:inherit;cursor:pointer;border:0}.shell{max-width:1040px;margin:auto}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 auto 14px;max-width:940px;color:#667d90;font-size:13px}.brandmark{font-weight:900;letter-spacing:.04em}.stage-tag{background:#f8f5ef;border:1px solid #d8e3e8;border-radius:999px;padding:7px 12px}
+.screen{display:none;animation:appear .45s ease both}.screen.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.panel{position:relative;overflow:hidden;background:var(--cream);border:10px solid #d5e4eb;border-radius:30px;box-shadow:var(--shadow);padding:clamp(18px,4vw,42px);text-align:center}.panel:before{content:"";position:absolute;inset:12px;border:2px dashed #c4d6e1;border-radius:19px;pointer-events:none}.panel>*{position:relative}
+.entry-art{height:300px;max-width:620px;margin:0 auto 4px;display:grid;place-items:center;position:relative}.cloud{position:absolute;background:#fffaf2;border-radius:50%;filter:drop-shadow(0 5px 0 #e4e8e5)}.cloud.c1{width:180px;height:80px;bottom:18px;left:7%}.cloud.c2{width:220px;height:90px;bottom:10px;right:5%}.cloud.c3{width:130px;height:70px;bottom:37px;left:36%}
+.penguin{position:relative;width:205px;height:245px;z-index:2;filter:drop-shadow(0 12px 9px #aebfca)}.p-body{position:absolute;bottom:0;left:12px;width:181px;height:190px;background:linear-gradient(100deg,#687b8e,#8796a5 43%,#53677c);border-radius:48% 48% 44% 44%}.p-belly{position:absolute;bottom:4px;left:31px;width:145px;height:151px;background:linear-gradient(110deg,#fffdf6,#e9e9e3);border-radius:50% 50% 45% 45%}.p-head{position:absolute;top:0;left:22px;width:160px;height:145px;background:linear-gradient(120deg,#718399,#4f6379);border-radius:52% 52% 45% 45%}.p-face{position:absolute;top:22px;left:16px;width:128px;height:112px;background:#fffdf6;border-radius:48%}.eye{position:absolute;top:52px;width:16px;height:19px;background:#344356;border-radius:50%;box-shadow:inset 3px 2px #fff}.eye.l{left:51px}.eye.r{right:51px}.beak{position:absolute;top:79px;left:72px;width:18px;height:13px;background:#d8b18f;clip-path:polygon(0 0,100% 0,50% 100%)}.blush{position:absolute;top:82px;width:22px;height:10px;border-radius:50%;background:#f0c9c1;opacity:.7}.blush.l{left:28px}.blush.r{right:28px}.flipper{position:absolute;top:142px;width:35px;height:83px;background:#66798c;border-radius:60%;z-index:3}.flipper.l{left:0;transform:rotate(22deg)}.flipper.r{right:0;transform:rotate(-22deg)}.foot{position:absolute;bottom:-4px;width:46px;height:23px;background:#b99f8d;border-radius:50%;z-index:4}.foot.l{left:43px}.foot.r{right:43px}
+h1{font-size:clamp(28px,5vw,48px);line-height:1.05;margin:8px 0 13px;letter-spacing:.02em;color:#52647b}.subtitle{display:inline-block;background:#f1e5d5;border:2px solid #e3d1bb;border-radius:20px;padding:12px 24px;font-size:clamp(15px,2vw,20px);font-weight:700;transform:rotate(-.5deg)}.smallcopy{color:#7b8994;margin:16px 0 22px}
+.primary{width:min(100%,560px);padding:17px 20px;border-radius:22px;background:linear-gradient(#c4d9e7,#a9c4d7);border:3px solid #91aec4;color:#435a70;font-weight:950;letter-spacing:.04em;font-size:clamp(15px,2.2vw,20px);box-shadow:0 6px 0 #8fa9bc,inset 0 2px #eff7fa;transition:.15s}.primary:hover{transform:translateY(-2px);filter:brightness(1.03)}.primary:active{transform:translateY(4px);box-shadow:0 2px 0 #8fa9bc}
+.notice{max-width:650px;margin:25px auto 0;background:#fffdf8;border:2px solid #d9e4e8;border-radius:24px;padding:25px;text-align:left;box-shadow:0 8px 20px #a8bbc51c}.notice-head{display:flex;align-items:center;gap:10px;font-weight:900;color:#657c90}.notice p{line-height:1.65;color:#687b8b}
+.room-panel{padding:22px;background:#e7eff1}.room-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 8px 12px}.room-head h2{margin:0;font-size:clamp(21px,3vw,30px)}.progress{font-size:13px;background:#f8f5ef;border-radius:999px;padding:8px 12px}.progressbar{height:8px;background:#d3e0e4;border-radius:99px;overflow:hidden;margin:10px 8px 17px}.progressbar span{display:block;height:100%;width:0;background:#91b2c8;transition:width .3s}
+.park{position:relative;overflow:hidden;border:7px solid #f5f0e8;border-radius:22px;background:#d9e8e8;box-shadow:inset 0 0 0 2px #c6d7df}.park-art{display:block;width:100%;height:auto;min-height:350px;max-height:600px;object-fit:cover;object-position:center}.park:after{content:"";position:absolute;inset:0;border:2px solid #ffffff55;border-radius:14px;pointer-events:none}
+.hotspot{position:absolute;z-index:4;display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:#fffaf1eF;border:2px solid #d2dfe3;box-shadow:0 5px 0 #b8cbd2;color:#5b7184;font-size:29px;transition:.18s}.hotspot:hover{transform:translateY(-4px) rotate(-4deg)}.hotspot small{position:absolute;top:100%;font-size:11px;white-space:nowrap;background:#f8f4ed;padding:4px 8px;border-radius:10px;margin-top:5px}.hotspot.locked{opacity:.4;filter:grayscale(.8)}.h0{left:16%;bottom:15%}.h1{left:43%;bottom:10%}.h2{right:18%;bottom:18%}.h3{left:18%;top:18%}
+.hint{margin:15px auto 0;background:#fffaf2;border-radius:16px;padding:12px 16px;max-width:650px;color:#6c7e8b} .hint{display:none!important}.footer-note{font-size:12px;color:#7b8d98;margin-top:14px}
+.gift{display:none;max-width:720px;margin:18px auto 0;background:#fffaf2;border:2px dashed #b9cbd5;border-radius:22px;padding:22px;text-align:center;animation:appear .4s}.gift.show{display:block}.gift h3{font-size:clamp(22px,4vw,30px);margin:5px}.gift p{line-height:1.6;color:#6c7d89}
+.modal{position:fixed;inset:0;background:#40566a66;display:none;place-items:center;padding:20px;z-index:20}.modal.show{display:grid}.modal-card{max-width:480px;width:100%;background:#fbf8f1;border:7px solid #d6e5eb;border-radius:26px;padding:28px;text-align:center;box-shadow:var(--shadow)}.modal-card .symbol{font-size:42px}.modal-card h3{margin:8px 0;color:#526579}.modal-card p{line-height:1.6;color:#6c7d89}.secondary{background:#e4edf0;color:#526579;border:1px solid #c6d9e1;border-radius:14px;padding:11px 18px;font-weight:800}
+@media(max-width:600px){body{padding:10px}.entry-art{height:260px}.park-art{min-height:370px;object-fit:cover}.hotspot{width:48px;height:48px;font-size:24px}.h0{left:10%;bottom:14%}.h1{left:40%;bottom:9%}.h2{right:10%;bottom:18%}.h3{left:12%;top:17%}.room-panel{padding:14px}}
+
+/* PARQUE ILUSTRADO: Migahoon y el recorrido viven dentro del escenario */
+.entry-art{
+ width:100%;max-width:900px;height:clamp(270px,38vw,430px);margin:4px auto 18px;
+ border-radius:24px;border:8px solid #f8f4eb;overflow:hidden;
+ background-image:url("../assets/image-b7b046228ae1.webp");background-size:cover;background-position:center;
+ box-shadow:0 16px 36px #526d5a30,inset 0 0 0 2px #ffffffaa;
+}
+.entry-art .cloud,.entry-art>.penguin{display:none!important}
+.park{aspect-ratio:3/2;min-height:0!important;height:auto;position:relative;border:9px solid #f8f4eb!important;border-radius:22px!important;overflow:hidden;box-shadow:0 16px 34px #526d5a28!important}
+.park-art{position:absolute;inset:0;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;object-fit:cover!important;object-position:center!important}
+.park:after{content:"";position:absolute;inset:9px;border:1px dashed #ffffffa8;border-radius:14px;pointer-events:none}
+.hotspot{width:clamp(44px,5.6vw,62px)!important;height:clamp(44px,5.6vw,62px)!important;border-radius:17px!important;background:rgba(255,250,242,.95)!important;border:2px solid #fff!important;box-shadow:0 4px 0 #9ebcae,0 8px 18px #3e5c4a35!important;backdrop-filter:blur(4px);font-size:clamp(21px,2.6vw,29px)!important}
+.hotspot small{font-size:clamp(9px,1vw,11px)!important;font-weight:900;color:#536d5d!important;background:#fffaf0ee!important;border:1px solid #d8e4d8}
+.h0{left:30%!important;bottom:13%!important} /* miguita cerca de las migas */
+.h1{left:10%!important;top:35%!important} /* comedero junto al banco */
+.h2{right:9%!important;top:29%!important} /* monumento/fuente */
+.h3{right:23%!important;bottom:13%!important} /* pan completo */
+.gift{background:linear-gradient(145deg,#fffdf6,#eef4ed)!important;border:2px dashed #b4cbbd!important;box-shadow:0 13px 30px #526d5a1c!important}
+.gift>div[style*="background:#f4eadb"]{background:#f4eadb!important;border:2px dashed #bca98f!important;box-shadow:0 8px 18px #7e715522;}
+@media(max-width:650px){
+ .entry-art{height:clamp(250px,75vw,350px)}
+ .park{aspect-ratio:1.02/1}
+ .hotspot{width:43px!important;height:43px!important;border-radius:14px!important;font-size:21px!important}
+ .h0{left:24%!important;bottom:12%!important}.h1{left:7%!important;top:34%!important}.h2{right:6%!important;top:28%!important}.h3{right:15%!important;bottom:12%!important}
+}
+
+
+.spotify-link{cursor:pointer;touch-action:manipulation;text-decoration:none;-webkit-tap-highlight-color:transparent;position:relative;z-index:20;pointer-events:auto}
+.spotify-link:focus-visible{outline:3px solid #6f98b1;outline-offset:4px}
+</style></head>
+<body><div class="shell">
+<div class="topline"><div class="brandmark">🐧 EL DEPARTAMENTO DE HOON™</div><div class="stage-tag">Stage 02 · Migahoon 🐦</div></div>
+
+<section id="welcome" class="screen active"><div class="panel">
+<div class="entry-art"><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+<div class="penguin"><div class="p-body"></div><div class="p-belly"></div><div class="p-head"></div><div class="p-face"></div><div class="eye l"></div><div class="eye r"></div><div class="beak"></div><div class="blush l"></div><div class="blush r"></div><div class="flipper l"></div><div class="flipper r"></div><div class="foot l"></div><div class="foot r"></div></div></div>
+<h1>EL DEPARTAMENTO<br>DE HOON™</h1><div class="subtitle">Un pequeño mundo preparado especialmente para ti.</div>
+<p class="smallcopy">Parece que hay un nuevo rincón esperándote, Hoon.</p>
+<button class="primary" onclick="showScreen('notification')">ENTRAR BAJO SU PROPIO RIESGO</button></div></section>
+
+<section id="notification" class="screen"><div class="panel">
+<div style="font-size:54px;margin:10px">🔔</div><h1 style="font-size:clamp(27px,4vw,40px)">Tienes un mensaje</h1>
+<div class="notice"><div class="notice-head"><span style="font-size:24px">✉️</span> MENSAJE NUEVO</div>
+<p>Hoon, hola.</p><p>Ha aparecido un nuevo rincón en este pequeño mundo. Hay palomas, miguitas y un ejemplar que, según los registros, tuvo una relación demasiado cercana con las sobras.</p>
+<p><strong>Se recomienda discreción: el protagonista de esta historia tiene antecedentes migajeros.</strong></p></div>
+<p class="smallcopy">Remitente: alguien que claramente tiene demasiado tiempo libre.</p>
+<button class="primary" onclick="showScreen('room')">ABRIR MENSAJE</button></div></section>
+
+<section id="room" class="screen"><div class="panel room-panel">
+<div class="room-head"><h2>El parque de Migahoon 🐦</h2><div class="progress"><span id="count">0</span> / 4 descubrimientos</div></div>
+<div class="progressbar"><span id="bar"></span></div>
+<div class="park"><img class="park-art" src="../assets/image-b7b046228ae1.webp" alt="Parque ilustrado de palomas y Migahoon">
+<button class="hotspot h0" data-step="0" onclick="inspect(0)" aria-label="Miguita">🍞<small>La miguita</small></button>
+<button class="hotspot h1 locked" data-step="1" onclick="inspect(1)" aria-label="Comedero">🪹<small>El comedero</small></button>
+<button class="hotspot h2 locked" data-step="2" onclick="inspect(2)" aria-label="Monumento">🪧<small>El monumento</small></button>
+<button class="hotspot h3 locked" data-step="3" onclick="inspect(3)" aria-label="Pan completo">🥖<small>El pan completo</small></button>
+</div>
+<div class="hint" id="hint">Pista: empieza por el alimento más pequeño de toda la historia. 👀</div>
+<div class="gift" id="gift"><div style="font-size:42px">🎓🐦🥖</div><h3>ACADEMIA DE MIGAJEROS ANÓNIMOS</h3>
+<p><strong>¡FELICIDADES, MIGAHOON!</strong> Has completado el proceso de rehabilitación gastronómica y has descubierto que existe el pan completo.</p>
+<div style="margin:16px auto;padding:18px;max-width:520px;background:#f4eadb;border:2px dashed #bda98e;border-radius:16px;transform:rotate(-1deg)"><div style="font-size:12px;letter-spacing:.12em;font-weight:900">CERTIFICADO OFICIAL</div><h3 style="font-size:24px;margin:8px 0">GRADUADO CON HONORES</h3><p style="margin:5px 0">Se certifica que <strong>MIGAHOON</strong> ha superado el nivel básico de recolección de migajas y queda autorizado para exigir porciones completas.</p><p style="font-weight:900;margin:8px 0">«UN MIGAJERO NO NACE, SE HACE. PERO UN PALOMO CON DIGNIDAD APRENDE A COMPRAR EL PAN ENTERO».</p><div style="font-size:12px">Firmado: Departamento de Asuntos Palomísticos 💙</div></div>
+<p>Y porque todo gran personaje merece banda sonora: <strong>la evolución musical de Migahoon ya tiene playlist oficial.</strong></p>
+<a class="primary spotify-link" href="https://open.spotify.com/playlist/7auxzwzPraCfLHXBAlOLsu?si=C0hmHMceTA-ogxsCQ2t6xg&utm_source=copy-link&pi=4pAeyWhZTWKiL&sci=spotify%3Acard-config%3A1r0JtRa30zsIQdAbrILboU" target="_top" rel="noopener noreferrer" aria-label="Abrir la playlist de Migahoon en Spotify">IR A LA PLAYLIST 🎶</a>
+<button class="primary" type="button" onclick="parent.postMessage({type:'hoon-stage-complete',stage:2},'*')" style="display:block;width:min(100%,520px);margin:18px auto 4px">CONTINUAR EL RECORRIDO 💙</button></div>
+
+</div></section></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-card"><div class="symbol" id="modalIcon">🪶</div><h3 id="modalTitle"></h3><p id="modalText"></p><button class="secondary" id="modalButton" onclick="closeModal()">CONTINUAR</button></div></div>
+<script>
+const clues=[
+{icon:"🍞",title:"LA MIGUITA SOSPECHOSA",text:"¿UNA SOLA? ¿Y encima tenía que agradecer? Migahoon, cariño, eso no era un banquete, era una prueba de resistencia.",hint:"Bien. Ahora busca el comedero donde nuestro protagonista invirtió más tiempo del que recomienda cualquier experto."},
+{icon:"🪹",title:"EL COMEDERO VACÍO",text:"Esperó tanto frente a este comedero que ya conocía los horarios del personal. El personal nunca llegó. Migahoon tampoco se fue. 💀",hint:"Siguiente parada: un homenaje muy solemne a todas esas miguitas que alguna vez parecieron promesas."},
+{icon:"🪧",title:"EL MONUMENTO A LA MIGAJITA",text:"En honor a todas las miguitas que parecían promesas y terminaron siendo decoración del suelo. Nunca las olvidaremos. Bueno, sí. Ya superamos eso.",hint:"Ya casi. Busca algo que demuestre que nuestro palomo ha evolucionado en el mundo de la alimentación."},
+{icon:"🥖",title:"EL PAN COMPLETO",text:"¡EVOLUCIÓN! El palomo descubrió que existe el pan entero. Ya no persigue migajas: ahora tiene estándares de panadería.",hint:"¡Stage 02 completado! Migahoon ha sido oficialmente ascendido a palomo de banquete."}
+]
+let progress=0;
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function inspect(step){
+ if(step>progress){openModal("🐦","¡OEEEEEE!","Calma la raja que aún no toca ese. Vuelve al objeto que te toca, curiosillo. 💙","BUENO, BUENO 😭");return}
+ if(step<progress){const c=clues[step];openModal(c.icon,c.title,c.text,"VOLVER AL PARQUE");return}
+ const c=clues[step];openModal(c.icon,c.title,c.text,step===3?"YA ERA HORA MIJITO JAJAJ 😛":"SEGUIR EXPLORANDO 💙");
+ progress++;document.getElementById('count').textContent=progress;document.getElementById('bar').style.width=(progress/4*100)+'%';
+ document.querySelectorAll('.hotspot').forEach(b=>b.classList.toggle('locked',Number(b.dataset.step)>progress));
+ document.getElementById('hint').textContent=c.hint;
+ if(progress===4){const gift=document.getElementById('gift');gift.classList.add('show');setTimeout(()=>gift.scrollIntoView({behavior:'smooth',block:'center'}),350);}
+}
+function openModal(icon,title,text,button){document.getElementById('modalIcon').textContent=icon;document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=text;document.getElementById('modalButton').textContent=button;document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+</script></body></html>
